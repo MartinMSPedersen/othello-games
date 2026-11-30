@@ -288,10 +288,12 @@ def main(args):
     if tournaments == -1:
         logger.error(f"File not found or error loading tournament names from {os.path.join(args.data_dir, TOURNAMENT_NAMES_FILENAME)}")
         return
+    logger.info("tournament names file: " + os.path.join(args.data_dir, TOURNAMENT_NAMES_FILENAME))
     players = get_players(args.data_dir)
     if players == -1:
         logger.error(f"File not found or error loading player names from {os.path.join(args.data_dir, PLAYER_NAMES_FILENAME)}")
         return
+    logger.info("player names file: " + os.path.join(args.data_dir, PLAYER_NAMES_FILENAME))
    
     if is_wthor_file(args.file):
         wtb_files = [args.file]
@@ -382,6 +384,7 @@ def main(args):
             ## Close PGN file if not using a global one
             if args.save_pgn and global_filename is None:
                 pgn_output.close()
+                logger.info("PGN games saved in " + pgn_filename)
 
         except Exception as e:
             logger.error(f"Error processing {game_file}: {e}")
@@ -389,16 +392,18 @@ def main(args):
     ## Close global PGN file if opened
     if args.save_pgn and global_filename:
         pgn_output.close()
-
+        logger.info("PGN games saved in " + global_filename)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Convert THOR files to PGN.")
-    parser.add_argument("--debug", action="store_true", help="Enable debug mode")
+    
     parser.add_argument("-f", "--file", required=True, type=str, help="Specific WTB file to process")
     parser.add_argument("--data-dir", type=str, help=f"Directory containing references files {TOURNAMENT_NAMES_FILENAME} and {PLAYER_NAMES_FILENAME}. By default '{DEFAULT_DATA_DIR}'", default=DEFAULT_DATA_DIR)
-    parser.add_argument("--save-pgn", type=str, default=None, const=SAVE_IN_SAME_DIR, nargs="?", help="Output PGN file to save the converted games")
+    parser.add_argument("-s", "--save-pgn", type=str, default=None, const=SAVE_IN_SAME_DIR, nargs="?", help="Output PGN file to save the converted games")
     parser.add_argument("--add-result", action="store_true", help="Add game result at the end of move list in PGN output")
     parser.add_argument("--line-index", action="store_true", help="Set number put in each move line as line index or index of the first move in PGN output")
+
+    parser.add_argument("--debug", action="store_true", help="Enable debug mode")
 
     args = parser.parse_args()
 
