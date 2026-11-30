@@ -1,7 +1,13 @@
 #  Othello games archive (PGN)
 
-## Last update (15 dec. 2025)
-Update adding python script to convert Thor to [PGN](https://www.saremba.de/chessgml/standards/pgn/pgn-complete.htm), applied on [the last archive from ffothello.org](https://www.ffothello.org/informatique/la-base-wthor/) (using unzipped files (section "Fichiers non zippés" in French), from 1977 to 2025). This is a kind of convertion from the R code to python, with some new features and improvements.
+## Last update (30 nov. 2026)
+---
+**NEW**
+- Including last 2025 games and 2026 games up to 30/11/2026
+- `-s` argument, shortcut of `--save-pgn`
+---
+
+Update adding python script to convert Thor to [PGN](https://www.saremba.de/chessgml/standards/pgn/pgn-complete.htm), applied on [the last archive from ffothello.org](https://www.ffothello.org/informatique/la-base-wthor/) (using unzipped files (section "Fichiers non zippés" in French), from 1977 to 2026). This is a kind of convertion from the R code to python, with some new features and improvements.
 
 `pgn_lastest.zip` contains all the game files in PGN format (one file per year, from 1977 to 2025, available in `./png/with_python_code`).
 
@@ -57,13 +63,13 @@ The score, already presents in the header, can be added at the end of the move l
 
 ### Description of the script options
 ```
-  -h, --help            show this help message and exit
-  --debug               Enable debug mode
-  -f FILE, --file FILE  Specific WTB file to process
-  --data-dir DATA_DIR   Directory containing references files WTHOR.TRN and WTHOR.JOU. By default '../../wthor'
-  --save-pgn [SAVE_PGN] Output PGN file to save the converted games
-  --add-result          Add game result at the end of move list in PGN output
-  --line-index          Set number put in each move line as line index or index of the first move in PGN output
+  -h, --help                Show this help message and exit
+  --debug                   Enable debug mode
+  -f FILE, --file FILE      Specific WTB file to process
+  --data-dir DATA_DIR       Directory containing references files WTHOR.TRN and WTHOR.JOU. By default '../../wthor'
+  -s, --save-pgn [SAVE_PGN] Output PGN file to save the converted games
+  --add-result              Add game result at the end of move list in PGN output
+  --line-index              Set number put in each move line as line index or index of the first move in PGN output
 ```
 
 ### How to use it:
